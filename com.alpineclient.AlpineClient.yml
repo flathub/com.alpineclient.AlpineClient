@@ -1,6 +1,6 @@
 id: com.alpineclient.AlpineClient
 runtime: org.freedesktop.Platform
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.golang
@@ -26,14 +26,18 @@ modules:
   - name: xrandr
     sources:
       - type: archive
-        url: https://xorg.freedesktop.org/archive/individual/app/xrandr-1.5.1.tar.xz
-        sha256: 7bc76daf9d72f8aff885efad04ce06b90488a1a169d118dea8a2b661832e8762
+        url: https://xorg.freedesktop.org/archive/individual/app/xrandr-1.5.4.tar.xz
+        sha256: 2cafccb2aaf2491a4068676117a0d4f90ab307724b96fffc54cd1da953779400
+        x-checker-data:
+          type: html
+          url: https://xorg.freedesktop.org/archive/individual/app/
+          version-pattern: xrandr-([\d.]+)\.tar\.xz
+          url-template: https://xorg.freedesktop.org/archive/individual/app/xrandr-$version.tar.xz
 
   - name: alpineclient
     buildsystem: simple
     build-commands:
       - version=$(cat VERSION)
-      - $GOROOT/bin/go clean -cache -modcache -i -r
       - $GOROOT/bin/go build -a -trimpath -buildmode=pie -mod=vendor -ldflags="-s -w -X main.version=${version}" -o bin/alpine-client .
       - install -Dm755 bin/alpine-client -t /app/bin/
       - install -Dm644 $PKG/${FLATPAK_ID}.desktop -t /app/share/applications/
